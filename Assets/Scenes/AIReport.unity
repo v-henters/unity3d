@@ -156,8 +156,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 162.2, y: -253.33}
-  m_SizeDelta: {x: 324.403, y: 65.2092}
+  m_AnchoredPosition: {x: -175, y: -118.7}
+  m_SizeDelta: {x: 350, y: 481.3}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &139418211
 MonoBehaviour:
@@ -192,7 +192,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uC11C\uBC84 \uC5F0\uACB0 \uC0C1\uD0DC"
+  m_Text: "\uC801\uC6A9\uD55C \uD504\uB86C\uD504\uD2B8"
 --- !u!222 &139418212
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -667,7 +667,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "AI \uC5D0\uC11C \uCD9C\uB825\uB41C \uD14D\uC2A4\uD2B8"
+  m_Text: "AI \uC5D0\uC11C \uCD9C\uB825\uB41C \uBCF4\uACE0\uC11C"
 --- !u!222 &1331718237
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -692,8 +692,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 26.6, y: -253.33}
-  m_SizeDelta: {x: 749.99, y: 295.50952}
+  m_AnchoredPosition: {x: 200.8, y: -118.7}
+  m_SizeDelta: {x: 401.59, y: 481.3}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1684778164
 GameObject:
@@ -1194,7 +1194,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -162.22, y: -94.88}
+  m_AnchoredPosition: {x: -159.96, y: -643.4}
   m_SizeDelta: {x: 376.87, y: 151.52002}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2112853422
