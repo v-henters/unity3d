@@ -122,7 +122,7 @@ public class OllamaSecurityReportGenerator : MonoBehaviour
                 else
                 {
                     // 차트 이미지 없이 전송 (또는 Google Sheets URL 포함)
-                    emailSender.SendSecurityReport(reportText, null, "han4198@naver.com");
+                    emailSender.SendSecurityReport(reportText, null, emailInputField.text);
                     Debug.Log("✅ 이메일 전송 완료!");
                 }
             }
@@ -137,69 +137,65 @@ public class OllamaSecurityReportGenerator : MonoBehaviour
 
     private string CreatePrompt(string jsonData)
     {
-        return $@"당신은 사이버 보안 전문가입니다. 다음 JSON 데이터를 분석하여 한국어로 상세한 보안 사고 보고서를 작성해주세요.
+        return $@"보안팀 여러분.
+아래에 전달드리는 JSON 데이터를 기반으로, 경영진과 기술팀 모두가 이해할 수 있는 한국어 보안 사고 보고서를 작성해 주시기 바랍니다.
+전문 용어는 가능하면 한글로 번역하고, 필요 시 영문(영어) 병기를 함께 사용해 주시면 좋겠습니다.
+결과물은 이메일 회신 또는 공유 드라이브에 업로드해 주세요.
 
 [JSON 데이터]
 {jsonData}
 
 다음 형식으로 보고서를 작성해주세요:
+제목은 적지 말고
+개요 (Executive Summary)
 
-# 보안 사고 보고서
+보고 기간:
+총 사건 수:
+위험도 평가:
+주요 발견사항 요약 (3–5줄)
+사건 상세 분석
 
-## 1. 개요 (Executive Summary)
-- 보고 기간:
-- 총 사건 수:
-- 위험도 평가:
-- 주요 발견사항 요약 (3-5줄):
+2.1 심각도별 분류
+→ incidents_by_severity 데이터 기반 분석
 
-## 2. 사건 상세 분석
+2.2 주요 사건 상세
 
-### 2.1 심각도별 분류
-[incidents_by_severity 데이터 기반 분석]
+사건명:
+심각도:
+유출 유형:
+영향 범위:
+노출된 데이터:
+현재 상태:
+영향받은 자산 분석
+→ top_assets 데이터 기반
 
-### 2.2 주요 사건 상세
-[각 incident에 대한 상세 설명]
-- 사건명:
-- 심각도:
-- 유출 유형:
-- 영향 범위:
-- 노출된 데이터:
-- 현재 상태:
+유출 출처 분석
+→ top_sources 데이터 기반 (다크웹, 공개사이트 등)
 
-## 3. 영향받은 자산 분석
-[top_assets 데이터 기반]
+타임라인
+→ incidents 및 alerts 데이터를 시간순으로 정리
 
-## 4. 유출 출처 분석
-[top_sources 데이터 기반, 다크웹/공개사이트 등]
+위협 인텔리전스
 
-## 5. 타임라인
-[timeline 데이터를 시간순으로 정리]
+공격 트렌드:
+위협 행위자:
+신규 위협:
+→ threat_intelligence 데이터 기반
+권장 조치사항
 
-## 6. 위협 인텔리전스
-[threat_intelligence 데이터 기반]
-- 공격 트렌드:
-- 위협 행위자:
-- 신규 위협:
+7.1 즉시 조치 필요 (24시간 내) → recommendations.immediate
 
-## 7. 권장 조치사항
+7.2 단기 조치 (1–4주) → recommendations.short_term
 
-### 7.1 즉시 조치 필요 (24시간 내)
-[recommendations.immediate]
+7.3 장기 전략 (1–6개월) → recommendations.long_term
 
-### 7.2 단기 조치 (1-4주)
-[recommendations.short_term]
+컴플라이언스 고려사항
+→ alerts의 compliance_requirements 기반
 
-### 7.3 장기 전략 (1-6개월)
-[recommendations.long_term]
+결론 및 제안
+→ 전체적인 평가 및 우선순위 제안
 
-## 8. 컴플라이언스 고려사항
-[alerts의 compliance_requirements 기반]
-
-## 9. 결론 및 제안
-[전체적인 평가와 우선순위 제안]
-
-보고서는 경영진과 기술팀 모두가 이해할 수 있도록 명확하고 구체적으로 작성해줘.
-전문 용어는 한국어로 번역하되, 필요시 영문 병기해줘";
+보고서는 경영진과 기술팀이 모두 이해하기 쉽도록 명확하고 구체적으로 작성해 주시기 바랍니다.";
     }
 
     [Serializable]
